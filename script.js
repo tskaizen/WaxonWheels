@@ -3,9 +3,13 @@
 
   // Mobile menu
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("mobile-nav");
-  if (btn && nav) btn.addEventListener("click", function () {
-    var o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o));
-  });
+  if (btn && nav) {
+    var setMenu = function (o) { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); document.body.classList.toggle("locked", o); };
+    btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+    window.matchMedia("(min-width: 1080px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  }
 
   // Desktop dropdown keyboard / tap support
   document.querySelectorAll(".has-dd > button").forEach(function (b) {
@@ -35,9 +39,9 @@
   if (lb) {
     var lbImg = lb.querySelector("img");
     document.querySelectorAll(".gallery img").forEach(function (img) {
-      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); lb.querySelector("button").focus(); });
+      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.body.classList.add("locked"); lb.querySelector("button").focus(); });
     });
-    var close = function () { lb.classList.remove("open"); };
+    var close = function () { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); document.body.classList.remove("locked"); };
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "BUTTON") close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
@@ -65,7 +69,7 @@
   // Before/after and luxury photos open in the same lightbox
   var lb2 = document.querySelector(".lightbox");
   if (lb2) document.querySelectorAll(".ba img, .lad img").forEach(function (img) {
-    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); lb2.querySelector("button").focus(); });
+    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); document.body.classList.add("locked"); lb2.querySelector("button").focus(); });
   });
 
   // Reveal

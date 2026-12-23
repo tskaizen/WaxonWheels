@@ -2,7 +2,7 @@
 
 Built on spec by tsKaizen, using the same design scheme as the Patty's Detail demo. Every price, service, phone number and photo comes from the current Wax On Wheels site. The logo is cut from their own header banner, and the red and yellow are sampled from it.
 
-Live: https://peecho07.github.io/WaxonWheels/
+Live: https://tskaizen.github.io/WaxonWheels/
 
 | Page | File |
 |---|---|
