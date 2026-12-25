@@ -519,3 +519,20 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .mobile-nav .btn { display: none; }
 .mobile-nav.open > div { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
 @media (max-width: 760px) { .topbar .container { padding-right: 3.5rem; } }
+
+/* Legal pages, footer links, cookie banner, map consent */
+.legal { max-width: 46rem; margin: 0 auto; color: var(--text-2); }
+.legal h2 { color: var(--text); font-size: 1.35rem; margin: 2rem 0 .6rem; }
+.legal p, .legal ul { margin: 0 0 .9rem; }
+.legal a, .legal .link-btn { color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 1rem; flex-basis: 100%; }
+.legal-links a, .legal-links .link-btn { text-decoration: underline; text-underline-offset: 3px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+.form-small a { text-decoration: underline; }
+.consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 300; max-width: 40rem; margin: 0 auto; background: var(--ink-2); color: var(--text-inv); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 1rem 1.15rem; }
+.consent p { font-size: .92rem; }
+.consent a { text-decoration: underline; }
+.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+.consent button { min-height: 44px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: var(--ink); font-family: var(--font-head); font-weight: 600; cursor: pointer; }
+@media (max-width: 1079px) { .consent { bottom: 5.5rem; } }
+.map-hold { height: 100%; min-height: 12rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; text-align: center; font-size: .9rem; background: var(--paper-2); }
