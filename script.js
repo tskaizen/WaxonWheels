@@ -3,9 +3,13 @@
 
   // Mobile menu
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("mobile-nav");
-  if (btn && nav) btn.addEventListener("click", function () {
-    var o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o));
-  });
+  if (btn && nav) {
+    var setMenu = function (o) { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); document.body.classList.toggle("locked", o); };
+    btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+    window.matchMedia("(min-width: 1080px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  }
 
   // Desktop dropdown keyboard / tap support
   document.querySelectorAll(".has-dd > button").forEach(function (b) {
@@ -35,9 +39,9 @@
   if (lb) {
     var lbImg = lb.querySelector("img");
     document.querySelectorAll(".gallery img").forEach(function (img) {
-      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); lb.querySelector("button").focus(); });
+      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.body.classList.add("locked"); lb.querySelector("button").focus(); });
     });
-    var close = function () { lb.classList.remove("open"); };
+    var close = function () { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); document.body.classList.remove("locked"); };
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "BUTTON") close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
@@ -74,7 +78,49 @@
   // Before/after and luxury photos open in the same lightbox
   var lb2 = document.querySelector(".lightbox");
   if (lb2) document.querySelectorAll(".ba img, .lad img").forEach(function (img) {
-    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); lb2.querySelector("button").focus(); });
+    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); document.body.classList.add("locked"); lb2.querySelector("button").focus(); });
+  });
+
+  // Cookie choice. Google Maps is the only thing that sets cookies, so it waits for consent.
+  // Any analytics or ad script added later must also wait for choice() === "accepted".
+  var KEY = "wow-consent", memory = null;
+  var choice = function () { try { return localStorage.getItem(KEY) || memory; } catch (e) { return memory; } };
+  var maps = document.querySelectorAll("[data-map]");
+  var placeholders = [];
+  maps.forEach(function (m) { placeholders.push(m.innerHTML); });
+  var showMap = function (m) {
+    if (m.querySelector("iframe")) return;
+    var f = document.createElement("iframe");
+    f.src = m.dataset.map; f.title = m.dataset.title;
+    m.textContent = ""; m.appendChild(f);
+  };
+  maps.forEach(function (m) { m.addEventListener("click", function (e) { if (e.target.closest("button")) showMap(m); }); });
+  var banner = null;
+  var decide = function (v) {
+    memory = v;
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    if (banner) { banner.remove(); banner = null; }
+    maps.forEach(function (m, i) { if (v === "accepted") showMap(m); else m.innerHTML = placeholders[i]; });
+  };
+  var ask = function () {
+    if (banner) return;
+    banner = document.createElement("section");
+    banner.className = "consent";
+    banner.setAttribute("aria-label", "Cookie choice");
+    banner.innerHTML = '<p>We use Google Maps, which may set cookies. It stays off unless you accept. <a href="privacy.html">Privacy Policy</a></p><div><button type="button" data-v="declined">Decline</button><button type="button" data-v="accepted">Accept</button></div>';
+    var link = document.querySelector('a[href$="privacy.html"]');
+    if (link) banner.querySelector("a").href = link.getAttribute("href");
+    banner.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) decide(b.dataset.v); });
+    document.body.insertBefore(banner, document.body.firstChild);
+  };
+  document.querySelectorAll("[data-consent-reset]").forEach(function (b) { b.addEventListener("click", ask); });
+  if (choice() === "accepted") maps.forEach(showMap);
+  else if (choice() !== "declined") ask();
+
+  // Photos that open the lightbox also work from the keyboard
+  if (document.querySelector(".lightbox")) document.querySelectorAll(".gallery img, .ba img, .lad img").forEach(function (img) {
+    img.tabIndex = 0; img.setAttribute("role", "button");
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); img.click(); } });
   });
 
   // Reveal

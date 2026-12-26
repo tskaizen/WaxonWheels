@@ -409,3 +409,130 @@ section[id] { scroll-margin-top: 90px; }
 .lad figure { margin: 0; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
 .lad img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
 .error-code { font-family: var(--font-head); font-size: clamp(5rem, 14vw, 9rem); font-weight: 700; line-height: 1; color: var(--yellow); }
+
+/* ---------- Dec 2026 polish pass ---------- */
+/* Zoomed-out sizing: the whole layout scales from the root size, about 85% of the original.
+   Small text has pixel floors so it stays readable, and form fields stay 16px on phones so iOS does not zoom in on tap. */
+:root { --container: 75rem; }
+html { font-size: 85%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; font-size: max(1rem, 14px); }
+@media (min-width: 1080px) { :root { --container: 84rem; } }
+h1, h2, h3 { text-wrap: balance; }
+.lede, .cta p, .prose p, .mini p, .rate p, .choice-card p, .step p { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+
+.lede, .cta p { font-size: max(1.125rem, 15px); }
+.ticks li, .prose p, .info-row { font-size: max(1rem, 14px); }
+.pkg li, .pkg .desc, .rate p, .mini p, .choice-card p, .svc p, .foot-grid ul, .foot-grid p, .or-book, .note, .addons .row { font-size: max(.95rem, 13.5px); }
+.step p, .areas span, .chip, .crumbs, .jump a, .filters button, .occasions span, .seg span, .field label, .field legend, .svc .price-line span { font-size: max(.9rem, 13px); }
+.kicker, .topbar, .trust-item span, .pill, .cert span, .foot-bottom, .form-small, .badge-float span, .rate .amt small, .dropdown a small, .foot-grid h4, .gallery figcaption, .from-tag span { font-size: max(.82rem, 12px); }
+.split-media .badge-float span { font-size: max(.82rem, 12px); }
+.price-row small, .pkg .flag, .info-row small, .ba figcaption, .pkg .price small { font-size: max(.74rem, 11px); }
+.btn { font-size: max(.98rem, 14px); }
+.nav-links a, .nav-links button, .nav-phone { font-size: max(.98rem, 14px); }
+
+@media (min-width: 1080px) {
+  .nav { height: 66px; }
+  .logo img { height: 47px; }
+  .foot-grid img { height: 78px; }
+  .btn { min-height: 42px; }
+  .btn--sm { min-height: 38px; }
+  .svc { min-height: 340px; }
+  .field input, .field select { min-height: 42px; }
+  .seg span { min-height: 42px; }
+  .choice-card .ic { width: 44px; height: 44px; }
+  .trust-item .ic { width: 40px; height: 40px; }
+}
+
+/* Color: this label was dark red on black */
+.cta .kicker { color: var(--yellow); }
+
+/* Alignment */
+.kicker::before { flex: none; }
+fieldset.field { min-width: 0; }
+.field legend { padding: 0; }
+.pkg .meta + .desc { margin-top: .9rem; }
+.svc .price-line { gap: .5rem; }
+.svc .price-line b, .svc .price-line span { white-space: nowrap; }
+.rate-list > .rate:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.steps--six { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .steps--six { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .steps--six { grid-template-columns: repeat(3, 1fr); } }
+.faq { max-width: none; }
+@media (min-width: 900px) { .faq { grid-template-columns: 1fr 1fr; align-items: start; } }
+.addons { max-width: none !important; }
+.contact-grid > * { min-width: 0; }
+.info-row > div { min-width: 0; overflow-wrap: anywhere; }
+.form-grid > *, .form-grid .two > * { min-width: 0; }
+.form-grid .vehicle { grid-template-columns: .7fr 1fr 1fr !important; }
+
+/* Mobile menu: scrolls on short phones, and closed links are not reachable by keyboard */
+.mobile-nav > div { visibility: hidden; transition: visibility .3s; }
+.mobile-nav.open > div { visibility: visible; max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+.mobile-nav li a { font-size: 16px; }
+.mobile-nav li.sub a { font-size: 15px; }
+.mobile-nav ul { padding-bottom: 6rem; }
+.lightbox { overscroll-behavior: contain; }
+.lightbox button { z-index: 1; }
+body.locked { overflow: hidden; }
+a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(228,32,25,.18); }
+
+@media (max-width: 1079px) {
+  .nav { height: 68px; }
+  .logo img { height: 48px; }
+  .btn { min-height: 46px; }
+  .btn--sm { min-height: 44px; }
+  .jump a, .filters button { min-height: 44px; }
+  .field input, .field select, .field textarea { font-size: 16px; }
+  .action-bar { bottom: calc(.6rem + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  .section { padding: 3.75rem 0; }
+  .head { margin-bottom: 2rem; }
+  .hero-inner { padding: 4.25rem 0 3.5rem; }
+  .page-hero .inner { padding: 3rem 0; }
+  .svc { min-height: 270px; }
+  .topbar .container { justify-content: flex-start; padding-right: 5rem; text-align: left; }
+  .trustbar .container { grid-template-columns: 1fr 1fr; gap: 1.1rem .75rem; }
+  .trust-item { align-items: flex-start; gap: .7rem; }
+  .trust-item .ic { width: 36px; height: 36px; }
+  .contact-grid .form-card { order: -1; }
+  .gallery { columns: 2; column-gap: .6rem; }
+  .gallery figure { margin-bottom: .6rem; }
+  .gallery figcaption { left: .4rem; bottom: .4rem; padding: .2rem .5rem; font-size: 11px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+  .foot-grid > :first-child, .foot-grid > :last-child { grid-column: 1 / -1; }
+  .foot-grid ul { gap: 0; }
+  .foot-grid li { padding: .15rem 0; }
+  .foot-grid li a { display: inline-block; padding: .5rem 0; }
+}
+@media (max-width: 420px) { .form-grid .vehicle { grid-template-columns: 1fr 1fr !important; } .form-grid .vehicle > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 340px) { .info-card, .form-card { padding: 1.25rem; } .trustbar .container { grid-template-columns: 1fr; } }
+/* Hover zooms only where there is a real pointer, so they never stick after a tap */
+@media (hover: none) { .pkg:hover { transform: none; box-shadow: var(--shadow); } .pkg--feature:hover { box-shadow: 0 0 0 4px var(--red-tint), var(--shadow-lg); } .svc:hover img, .gallery figure:hover img, .strip figure:hover img { transform: none; } }
+.hero h1 em { white-space: nowrap; }
+.faq > details:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.proof { gap: 2.25rem; }
+@media (min-width: 900px) { .proof { gap: 4rem; } .hero-trust { flex-wrap: nowrap; } .hero-trust .chip { white-space: nowrap; } }
+@media (max-width: 760px) { .split { gap: 2rem; } }
+.mobile-nav .btn { display: none; }
+.mobile-nav.open > div { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
+@media (max-width: 760px) { .topbar .container { padding-right: 3.5rem; } }
+
+/* Legal pages, footer links, cookie banner, map consent */
+.legal { max-width: 46rem; margin: 0 auto; color: var(--text-2); }
+.legal h2 { color: var(--text); font-size: 1.35rem; margin: 2rem 0 .6rem; }
+.legal p, .legal ul { margin: 0 0 .9rem; }
+.legal a, .legal .link-btn { color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 1rem; flex-basis: 100%; }
+.legal-links a, .legal-links .link-btn { text-decoration: underline; text-underline-offset: 3px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+.form-small a { text-decoration: underline; }
+.consent { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 300; max-width: 40rem; margin: 0 auto; background: var(--ink-2); color: var(--text-inv); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 1rem 1.15rem; }
+.consent p { font-size: .92rem; }
+.consent a { text-decoration: underline; }
+.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+.consent button { min-height: 44px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: var(--ink); font-family: var(--font-head); font-weight: 600; cursor: pointer; }
+@media (max-width: 1079px) { .consent { bottom: 5.5rem; } }
+.map-hold { height: 100%; min-height: 12rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; text-align: center; font-size: .9rem; background: var(--paper-2); }

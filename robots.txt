@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://peecho07.github.io/WaxonWheels/sitemap.xml
+Sitemap: https://tskaizen.github.io/WaxonWheels/sitemap.xml
