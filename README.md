@@ -23,3 +23,7 @@ Live: https://tskaizen.github.io/WaxonWheels/
 - The quote form posts to the Netlify booking function (see SETUP.md) and falls back to the visitor's email app if that fails.
 - The old build used `trailer.jpg`, which shows a different company's trailer ("Watch It Sparkle"). It is no longer used.
 - Confirm prices are still current with the owner.
+
+## Old-URL redirects
+
+The previous WordPress site (waxonwheels.com) had 20 indexed URLs such as `/services/ultimate-wash/` and `/contact/`. Each now has a small redirect page at the same path (`services/ultimate-wash/index.html`, etc.) that forwards to the matching new page, so existing Google links and listings keep working after the DNS switch. `canonical` on each points at the new page; update that host with the rest of the URLs when the real domain is set.
