@@ -545,7 +545,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .mobile-nav ul { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
   .mobile-nav .btn { display: flex; }
   html.menu-open .action-bar, html.menu-open .consent { display: none; }
-  .svc-bar { display: grid; grid-template-columns: repeat(4, 1fr); position: absolute; top: 100%; left: 0; right: 0; background: #0B0B0D; border-bottom: 1px solid var(--line-dark); box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-10px); pointer-events: none; transition: opacity .22s ease, transform .22s ease, visibility .22s; }
+  .svc-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: absolute; top: 100%; left: 0; right: 0; background: #0B0B0D; border-bottom: 1px solid var(--line-dark); box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-10px); pointer-events: none; transition: opacity .22s ease, transform .22s ease, visibility .22s; }
   .site-header.scrolled .svc-bar { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   html.menu-open .site-header .svc-bar { opacity: 0; visibility: hidden; pointer-events: none; }
   .svc-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 56px; padding: .45rem .15rem; color: var(--text-inv-2); font-family: var(--font-head); font-weight: 500; font-size: 12px; line-height: 1.15; text-align: center; border-bottom: 2px solid transparent; }
@@ -560,4 +560,11 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .foot-grid li a, .foot-bottom a, .foot-bottom button, .crumbs a, .info-row a, .link-btn, button[data-consent-reset] { display: inline-flex; align-items: center; min-height: 44px; }
   .foot-bottom { gap: 0 1rem; }
   .price-row small, .pkg .flag, .info-row small, .ba figcaption, .pkg .price small, .gallery figcaption { font-size: 12px; }
+}
+
+@media (max-width: 1079px) {
+  .svc-bar a { min-width: 0; overflow-wrap: anywhere; }
+  .svc-bar a.call { background: var(--red-deep); color: #fff; border-bottom-color: transparent; }
+  .svc-bar a.call svg { color: #fff; }
+  .svc-bar a.call:active { background: var(--red); }
 }
