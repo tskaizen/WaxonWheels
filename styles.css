@@ -470,7 +470,7 @@ fieldset.field { min-width: 0; }
 .mobile-nav ul { padding-bottom: 6rem; }
 .lightbox { overscroll-behavior: contain; }
 .lightbox button { z-index: 1; }
-body.locked { overflow: hidden; }
+html.locked { overflow: hidden; }
 a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(228,32,25,.18); }
 
 @media (max-width: 1079px) {
@@ -532,3 +532,32 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .consent button { min-height: 44px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: var(--ink); font-family: var(--font-head); font-weight: 600; cursor: pointer; }
 @media (max-width: 1079px) { .consent { bottom: 5.5rem; } }
 .map-hold { height: 100%; min-height: 12rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; text-align: center; font-size: .9rem; background: var(--paper-2); }
+
+/* Mobile menu as an overlay (does not grow the sticky header, so the page never jumps) + quick services bar */
+.svc-bar { display: none; }
+@media (max-width: 1079px) {
+  html { scroll-padding-top: 8.5rem; }
+  section[id] { scroll-margin-top: 8.5rem; }
+  .site-header { z-index: 200; }
+  .mobile-nav { display: block; position: absolute; top: 100%; left: 0; right: 0; background: #0B0B0D; border-bottom: 1px solid var(--line-dark); box-shadow: 0 22px 36px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  .mobile-nav.open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .mobile-nav > div, .mobile-nav.open > div { visibility: inherit; max-height: calc(100vh - var(--nav-bottom, 76px)); max-height: calc(100dvh - var(--nav-bottom, 76px)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mobile-nav ul { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .mobile-nav .btn { display: flex; }
+  html.menu-open .action-bar, html.menu-open .consent { display: none; }
+  .svc-bar { display: grid; grid-template-columns: repeat(4, 1fr); position: absolute; top: 100%; left: 0; right: 0; background: #0B0B0D; border-bottom: 1px solid var(--line-dark); box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-10px); pointer-events: none; transition: opacity .22s ease, transform .22s ease, visibility .22s; }
+  .site-header.scrolled .svc-bar { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  html.menu-open .site-header .svc-bar { opacity: 0; visibility: hidden; pointer-events: none; }
+  .svc-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 56px; padding: .45rem .15rem; color: var(--text-inv-2); font-family: var(--font-head); font-weight: 500; font-size: 12px; line-height: 1.15; text-align: center; border-bottom: 2px solid transparent; }
+  .svc-bar a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+  .svc-bar a:active { background: rgba(255,255,255,.08); }
+  .svc-bar svg { color: var(--yellow); }
+}
+
+/* Mobile polish: 44px tap targets for footer, breadcrumb and contact links; captions no smaller than 12px */
+@media (max-width: 1079px) {
+  .foot-grid ul { gap: 0; }
+  .foot-grid li a, .foot-bottom a, .foot-bottom button, .crumbs a, .info-row a, .link-btn, button[data-consent-reset] { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot-bottom { gap: 0 1rem; }
+  .price-row small, .pkg .flag, .info-row small, .ba figcaption, .pkg .price small, .gallery figcaption { font-size: 12px; }
+}

@@ -1,14 +1,38 @@
 (function () {
   document.documentElement.classList.remove("no-js");
 
-  // Mobile menu
+  // Mobile menu: an overlay panel under the sticky header, so opening it never moves the page
+  var root = document.documentElement, header = document.querySelector(".site-header");
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("mobile-nav");
   if (btn && nav) {
-    var setMenu = function (o) { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); document.body.classList.toggle("locked", o); };
+    var setMenu = function (o) {
+      if (o && header) root.style.setProperty("--nav-bottom", Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + "px");
+      nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o));
+      root.classList.toggle("menu-open", o); root.classList.toggle("locked", o);
+    };
     btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !header.contains(e.target)) setMenu(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
     window.matchMedia("(min-width: 1080px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  }
+
+  // Quick services bar: slides in under the header once you scroll, so every service is one tap away
+  if (header) {
+    var page = location.pathname.split("/").pop() || "index.html";
+    var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22">' + d + "</svg>"; };
+    var items = [
+      ["detailing.html", "Detailing", ic('<path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M7.5 18h.01M16.5 18h.01"/>')],
+      ["paint-headlights.html", "Paint", ic('<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/>')],
+      ["rv-trailers.html", "RV & Trailers", ic('<rect x="2" y="7" width="15" height="9" rx="2"/><path d="M17 10h3l2 3v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')],
+      ["boats-motorcycles.html", "Boats & Bikes", ic('<path d="M3 17l2 3h14l2-3H3z"/><path d="M12 3v11M12 4l6 8h-6"/>')]
+    ];
+    var bar = document.createElement("nav"); bar.className = "svc-bar"; bar.setAttribute("aria-label", "Services");
+    bar.innerHTML = items.map(function (i) { return '<a href="' + i[0] + '"' + (page === i[0] ? ' aria-current="page"' : "") + ">" + i[2] + "<span>" + i[1].replace("&", "&amp;") + "</span></a>"; }).join("");
+    header.appendChild(bar);
+    var ticking = false, update = function () { ticking = false; header.classList.toggle("scrolled", window.scrollY > 140); };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
   }
 
   // Desktop dropdown keyboard / tap support
@@ -39,9 +63,9 @@
   if (lb) {
     var lbImg = lb.querySelector("img");
     document.querySelectorAll(".gallery img").forEach(function (img) {
-      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.body.classList.add("locked"); lb.querySelector("button").focus(); });
+      img.addEventListener("click", function () { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.documentElement.classList.add("locked"); lb.querySelector("button").focus(); });
     });
-    var close = function () { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); document.body.classList.remove("locked"); };
+    var close = function () { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); document.documentElement.classList.remove("locked"); };
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "BUTTON") close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
@@ -81,7 +105,7 @@
   // Before/after and luxury photos open in the same lightbox
   var lb2 = document.querySelector(".lightbox");
   if (lb2) document.querySelectorAll(".ba img, .lad img").forEach(function (img) {
-    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); document.body.classList.add("locked"); lb2.querySelector("button").focus(); });
+    img.addEventListener("click", function () { var i = lb2.querySelector("img"); i.src = img.src; i.alt = img.alt; lb2.classList.add("open"); document.documentElement.classList.add("locked"); lb2.querySelector("button").focus(); });
   });
 
   // Cookie choice. Google Maps is the only thing that sets cookies, so it waits for consent.
