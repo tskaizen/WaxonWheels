@@ -20,7 +20,7 @@ Live: https://tskaizen.github.io/WaxonWheels/
 
 ## Before launch
 
-- The quote form posts to the Netlify booking function (see SETUP.md) and falls back to the visitor's email app if that fails.
+- The quote form posts to Formspree. Create the form, then replace `REPLACE_ME` in `data-endpoint` on the form in `contact.html` with the form ID. Until then it falls back to the visitor's email app.
 - The old build used `trailer.jpg`, which shows a different company's trailer ("Watch It Sparkle"). It is no longer used.
 - Confirm prices are still current with the owner.
 

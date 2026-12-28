@@ -53,7 +53,7 @@
     if (want) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === want) sel.selectedIndex = i;
   }
 
-  // Form submit: post to the booking function (creates a pending calendar event); fall back to email if it fails
+  // Form submit: post to Formspree (emails the owner); fall back to the visitor's email app if the endpoint is unset or fails
   var form = document.querySelector("form[data-quote]");
   if (form) {
     var pd = document.getElementById("pd"); if (pd) pd.min = new Date().toISOString().slice(0, 10);
@@ -70,7 +70,10 @@
         location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Quote request: " + data.service_label) + "&body=" + encodeURIComponent(lines.join("\n"));
         done();
       };
-      fetch("/.netlify/functions/book", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      var endpoint = form.dataset.endpoint || "";
+      if (!/^https:\/\/formspree\.io\/f\/\w+$/.test(endpoint) || /REPLACE/i.test(endpoint)) { fallback(); return; }
+      data._subject = "Quote request: " + data.service_label;
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { if (r.ok) done(); else fallback(); }).catch(fallback);
     });
   }
