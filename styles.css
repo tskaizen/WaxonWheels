@@ -548,10 +548,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .svc-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: absolute; top: 100%; left: 0; right: 0; background: #0B0B0D; border-bottom: 1px solid var(--line-dark); box-shadow: 0 10px 24px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-10px); pointer-events: none; transition: opacity .22s ease, transform .22s ease, visibility .22s; }
   .site-header.scrolled .svc-bar { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   html.menu-open .site-header .svc-bar { opacity: 0; visibility: hidden; pointer-events: none; }
-  .svc-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 56px; padding: .45rem .15rem; color: var(--text-inv-2); font-family: var(--font-head); font-weight: 500; font-size: 12px; line-height: 1.15; text-align: center; border-bottom: 2px solid transparent; }
+  .svc-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 48px; padding: .4rem .2rem; color: var(--text-inv-2); font-family: var(--font-head); font-weight: 500; font-size: 13px; line-height: 1.15; text-align: center; border-bottom: 2px solid transparent; }
   .svc-bar a[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
   .svc-bar a:active { background: rgba(255,255,255,.08); }
-  .svc-bar svg { color: var(--yellow); }
 }
 
 /* Mobile polish: 44px tap targets for footer, breadcrumb and contact links; captions no smaller than 12px */
@@ -565,6 +564,5 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 @media (max-width: 1079px) {
   .svc-bar a { min-width: 0; overflow-wrap: anywhere; }
   .svc-bar a.call { background: var(--red-deep); color: #fff; border-bottom-color: transparent; }
-  .svc-bar a.call svg { color: #fff; }
   .svc-bar a.call:active { background: var(--red); }
 }

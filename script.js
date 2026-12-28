@@ -20,16 +20,12 @@
   // Quick services bar: slides in under the header once you scroll, so every service is one tap away
   if (header) {
     var page = location.pathname.split("/").pop() || "index.html";
-    var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22">' + d + "</svg>"; };
     var items = [
-      ["detailing.html", "Detailing", ic('<path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M7.5 18h.01M16.5 18h.01"/>')],
-      ["paint-headlights.html", "Paint", ic('<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/>')],
-      ["rv-trailers.html", "RV & Trailers", ic('<rect x="2" y="7" width="15" height="9" rx="2"/><path d="M17 10h3l2 3v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')],
-      ["boats-motorcycles.html", "Boats & Bikes", ic('<path d="M3 17l2 3h14l2-3H3z"/><path d="M12 3v11M12 4l6 8h-6"/>')],
-      ["tel:5618041299", "Call", ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'), "call"]
+      ["detailing.html", "Detailing"], ["paint-headlights.html", "Paint"], ["rv-trailers.html", "RV & Trailers"],
+      ["boats-motorcycles.html", "Boats & Bikes"], ["tel:5618041299", "Call", "call"]
     ];
     var bar = document.createElement("nav"); bar.className = "svc-bar"; bar.setAttribute("aria-label", "Services");
-    bar.innerHTML = items.map(function (i) { return '<a href="' + i[0] + '"' + (i[3] ? ' class="' + i[3] + '" aria-label="Call Wax On Wheels at (561) 804-1299"' : "") + (page === i[0] ? ' aria-current="page"' : "") + ">" + i[2] + "<span>" + i[1].replace("&", "&amp;") + "</span></a>"; }).join("");
+    bar.innerHTML = items.map(function (i) { return '<a href="' + i[0] + '"' + (i[2] ? ' class="' + i[2] + '" aria-label="Call Wax On Wheels at (561) 804-1299"' : "") + (page === i[0] ? ' aria-current="page"' : "") + ">" + i[1].replace("&", "&amp;") + "</a>"; }).join("");
     header.appendChild(bar);
     var ticking = false, update = function () { ticking = false; header.classList.toggle("scrolled", window.scrollY > 140); };
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
