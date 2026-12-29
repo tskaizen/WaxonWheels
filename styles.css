@@ -566,3 +566,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .svc-bar a.call { background: var(--red-deep); color: #fff; border-bottom-color: transparent; }
   .svc-bar a.call:active { background: var(--red); }
 }
+
+/* Highlighted words in package lists (what each tier adds) */
+.pkg li strong { font-weight: 700; color: var(--ink, #111); }
