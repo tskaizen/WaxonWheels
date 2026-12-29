@@ -88,12 +88,12 @@
       var done = function () { form.closest(".form-card").classList.add("sent"); };
       var fallback = function () {
         var lines = []; Object.keys(data).forEach(function (k) { if (k !== "bot-field" && data[k]) lines.push(k.replace(/_/g, " ") + ": " + data[k]); });
-        location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Quote request: " + data.service_label) + "&body=" + encodeURIComponent(lines.join("\n"));
+        location.href = "mailto:" + form.dataset.to + "?subject=" + encodeURIComponent("Appointment request: " + data.service_label) + "&body=" + encodeURIComponent(lines.join("\n"));
         done();
       };
       var endpoint = form.dataset.endpoint || "";
       if (!/^https:\/\/formspree\.io\/f\/\w+$/.test(endpoint) || /REPLACE/i.test(endpoint)) { fallback(); return; }
-      data._subject = "Quote request: " + data.service_label;
+      data._subject = "Appointment request: " + data.service_label;
       fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { if (r.ok) done(); else fallback(); }).catch(fallback);
     });

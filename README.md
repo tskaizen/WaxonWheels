@@ -11,10 +11,11 @@ Live: https://tskaizen.github.io/WaxonWheels/
 | Paint & Headlights | paint-headlights.html |
 | RV & Horse Trailers | rv-trailers.html |
 | Boats & Motorcycles | boats-motorcycles.html |
+| Ceramic Coating & Wax | ceramic.html (pricing to be confirmed by the owner) |
 | Gallery | gallery.html |
 | Our Company | our-company.html |
 | Gift Certificates | gift-certificates.html |
-| Contact / Free Quote | contact.html |
+| Contact / Schedule Appointment | contact.html |
 
 `detailing-services.html` forwards old links (including #anchors) to the new pages.
 
